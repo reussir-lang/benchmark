@@ -13,12 +13,12 @@ fn lcg(x : i64) -> i64 {
 
 fn insert(h : Heap, v : i64) -> Heap {
     match h {
-        Heap::Leaf => Heap::Node{v, Heap::Leaf, Heap::Leaf},
+        Heap::Leaf => Heap::Node(v, Heap::Leaf, Heap::Leaf),
         Heap::Node(w, l, r) =>
             if v <= w {
-                Heap::Node{v, insert(r, w), l}
+                Heap::Node(v, insert(r, w), l)
             } else {
-                Heap::Node{w, insert(r, v), l}
+                Heap::Node(w, insert(r, v), l)
             }
     }
 }
@@ -29,32 +29,32 @@ fn down(v : i64, l : Heap, r : Heap) -> Heap {
             Heap::Node(rv, rl, rr) =>
                 if lv <= rv {
                     if v <= lv {
-                        Heap::Node{v, Heap::Node{lv, ll, lr}, Heap::Node{rv, rl, rr}}
+                        Heap::Node(v, Heap::Node(lv, ll, lr), Heap::Node(rv, rl, rr))
                     } else {
-                        Heap::Node{lv, down(v, ll, lr), Heap::Node{rv, rl, rr}}
+                        Heap::Node(lv, down(v, ll, lr), Heap::Node(rv, rl, rr))
                     }
                 } else {
                     if v <= rv {
-                        Heap::Node{v, Heap::Node{lv, ll, lr}, Heap::Node{rv, rl, rr}}
+                        Heap::Node(v, Heap::Node(lv, ll, lr), Heap::Node(rv, rl, rr))
                     } else {
-                        Heap::Node{rv, Heap::Node{lv, ll, lr}, down(v, rl, rr)}
+                        Heap::Node(rv, Heap::Node(lv, ll, lr), down(v, rl, rr))
                     }
                 },
             Heap::Leaf =>
                 if v <= lv {
-                    Heap::Node{v, Heap::Node{lv, ll, lr}, Heap::Leaf}
+                    Heap::Node(v, Heap::Node(lv, ll, lr), Heap::Leaf)
                 } else {
-                    Heap::Node{lv, down(v, ll, lr), Heap::Leaf}
+                    Heap::Node(lv, down(v, ll, lr), Heap::Leaf)
                 }
         },
         Heap::Leaf => match r {
             Heap::Node(rv, rl, rr) =>
                 if v <= rv {
-                    Heap::Node{v, Heap::Leaf, Heap::Node{rv, rl, rr}}
+                    Heap::Node(v, Heap::Leaf, Heap::Node(rv, rl, rr))
                 } else {
-                    Heap::Node{rv, Heap::Leaf, down(v, rl, rr)}
+                    Heap::Node(rv, Heap::Leaf, down(v, rl, rr))
                 },
-            Heap::Leaf => Heap::Node{v, Heap::Leaf, Heap::Leaf}
+            Heap::Leaf => Heap::Node(v, Heap::Leaf, Heap::Leaf)
         }
     }
 }
@@ -62,7 +62,7 @@ fn down(v : i64, l : Heap, r : Heap) -> Heap {
 fn replace_top(h : Heap, v : i64) -> Heap {
     match h {
         Heap::Node(_, l, r) => down(v, l, r),
-        Heap::Leaf => Heap::Node{v, Heap::Leaf, Heap::Leaf}
+        Heap::Leaf => Heap::Node(v, Heap::Leaf, Heap::Leaf)
     }
 }
 
