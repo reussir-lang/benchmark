@@ -10,9 +10,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Reussir with guarded last-use traversal borrowing (#919).
+    # Reussir with Rust syntax for constructor calls and patterns (#1212).
     reussir = {
-      url = "github:reussir-lang/reussir/36f05142f3b33f442f69afa421a10b7a39ee21f9";
+      url = "github:reussir-lang/reussir/685b6ca00e5bb00e75c89ed9618cbadbe50c3506";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.fenix.follows = "fenix";
       inputs.flake-utils.follows = "flake-utils";
@@ -27,11 +27,11 @@
       flake = false;
     };
     mlir-sync = {
-      url = "github:reussir-lang/mlir-sync/018206f4df254fe205f0b63068cd133e5e94ba42";
+      url = "github:reussir-lang/mlir-sync/5170ec2d7466c411988460e1bd75fe664ab2e9f8";
       flake = false;
     };
     mlir-rcgmp = {
-      url = "github:reussir-lang/mlir-rcgmp/cc73b218f6ce90b005744c4e94b2b32a0e30c725";
+      url = "github:reussir-lang/mlir-rcgmp/dee6c102b6d0a4141b57545cca8935add8c2b1f0";
       flake = false;
     };
 
@@ -129,7 +129,7 @@
 
         reussirCargoDeps = pkgs.rustPlatform.fetchCargoVendor {
           src = reussir;
-          hash = "sha256-spyTVWZueuLIJaK0x0Y26ivrEK5rZ+nnryXtyNfzQ3s=";
+          hash = "sha256-kB9gzvHT14Ft6PJF6z0N0XO/WzSW2EqUx53kFvjX1rI=";
         };
 
         reussirCompiler = llvmPkgs.stdenv.mkDerivation {

@@ -59,34 +59,34 @@
     "mlir-rcgmp": {
       "flake": false,
       "locked": {
-        "lastModified": 1792974520,
-        "narHash": "sha256-UAIAewjuJkBxNq5RUEoy6eLk7FqcidmrNUsgTFuNTyU=",
+        "lastModified": 1794677426,
+        "narHash": "sha256-xx5ig0/ifOMdWnL+WtYLAl9fGwT7OPHcRaQet+PknC8=",
         "owner": "reussir-lang",
         "repo": "mlir-rcgmp",
-        "rev": "cc73b218f6ce90b005744c4e94b2b32a0e30c725",
+        "rev": "dee6c102b6d0a4141b57545cca8935add8c2b1f0",
         "type": "github"
       },
       "original": {
         "owner": "reussir-lang",
         "repo": "mlir-rcgmp",
-        "rev": "cc73b218f6ce90b005744c4e94b2b32a0e30c725",
+        "rev": "dee6c102b6d0a4141b57545cca8935add8c2b1f0",
         "type": "github"
       }
     },
     "mlir-sync": {
       "flake": false,
       "locked": {
-        "lastModified": 1792348835,
-        "narHash": "sha256-cKYDN3HhQ/YhAPQO11KoLqN7HdPNTONCrqFyZ9LEW+E=",
+        "lastModified": 1797114141,
+        "narHash": "sha256-Hupjf8RPJzAhi8OxWu7YFu+CNW3u37I0Nd7mP1BIgc4=",
         "owner": "reussir-lang",
         "repo": "mlir-sync",
-        "rev": "018206f4df254fe205f0b63068cd133e5e94ba42",
+        "rev": "5170ec2d7466c411988460e1bd75fe664ab2e9f8",
         "type": "github"
       },
       "original": {
         "owner": "reussir-lang",
         "repo": "mlir-sync",
-        "rev": "018206f4df254fe205f0b63068cd133e5e94ba42",
+        "rev": "5170ec2d7466c411988460e1bd75fe664ab2e9f8",
         "type": "github"
       }
     },
@@ -169,17 +169,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1793644262,
-        "narHash": "sha256-dfP7CRJml9bVbA06nKSlKBUtKttN3eyDr9XyL1ap6uA=",
+        "lastModified": 1797177642,
+        "narHash": "sha256-J8nYbDI9tG+nyBEiJ92bALj66Xj1s4dzTak98fa/H+0=",
         "owner": "reussir-lang",
         "repo": "reussir",
-        "rev": "36f05142f3b33f442f69afa421a10b7a39ee21f9",
+        "rev": "685b6ca00e5bb00e75c89ed9618cbadbe50c3506",
         "type": "github"
       },
       "original": {
         "owner": "reussir-lang",
         "repo": "reussir",
-        "rev": "36f05142f3b33f442f69afa421a10b7a39ee21f9",
+        "rev": "685b6ca00e5bb00e75c89ed9618cbadbe50c3506",
         "type": "github"
       }
     },

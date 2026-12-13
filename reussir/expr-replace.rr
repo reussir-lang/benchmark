@@ -16,21 +16,21 @@ enum Expr {
 
 fn poly(d: i64, s: i64) -> Expr {
     if d == 0 {
-        Expr::Lit{s % 7 + 1}
+        Expr::Lit(s % 7 + 1)
     } else {
         let l = poly(d - 1, 2 * s);
         let r = poly(d - 1, 2 * s + 1);
-        if d % 2 == 1 { Expr::Add{l, r} } else { Expr::Mul{l, r} }
+        if d % 2 == 1 { Expr::Add(l, r) } else { Expr::Mul(l, r) }
     }
 }
 
 // Summands lo .. hi-1 as a balanced sum.
 fn sum(lo: i64, hi: i64, p: Expr) -> Expr {
     if hi - lo == 1 {
-        Expr::Mul{Expr::Var{lo % 16}, p}
+        Expr::Mul(Expr::Var(lo % 16), p)
     } else {
         let mid = (lo + hi) / 2;
-        Expr::Add{sum(lo, mid, p), sum(mid, hi, p)}
+        Expr::Add(sum(lo, mid, p), sum(mid, hi, p))
     }
 }
 
@@ -46,9 +46,9 @@ fn occurs(v: i64, e: Expr) -> bool {
 fn replace(v: i64, c: i64, e: Expr) -> Expr {
     if occurs(v, e) {
         match e {
-            Expr::Var(_) => Expr::Lit{c},
-            Expr::Add(a, b) => Expr::Add{replace(v, c, a), replace(v, c, b)},
-            Expr::Mul(a, b) => Expr::Mul{replace(v, c, a), replace(v, c, b)},
+            Expr::Var(_) => Expr::Lit(c),
+            Expr::Add(a, b) => Expr::Add(replace(v, c, a), replace(v, c, b)),
+            Expr::Mul(a, b) => Expr::Mul(replace(v, c, a), replace(v, c, b)),
             Expr::Lit(_) => e
         }
     } else {
